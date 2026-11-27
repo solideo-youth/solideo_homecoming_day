@@ -532,16 +532,22 @@ dialog .reference {
 .treasure {
     position: absolute;
     z-index: 2;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
+    width: 48px;
+    height: 48px;
+    padding: 9px;
     border: 0;
     border-radius: 50%;
-    background: transparent;
-    color: #89632c;
-    opacity: .90;
-    filter: drop-shadow(0 0 2px #fff4d3);
+    background: radial-gradient(
+        circle, #fff2cecc, transparent 75%
+    );
+    color: #95621f;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px #e9bd65);
     transition: transform .3s;
+}
+
+.treasure svg {
+    stroke-width: 2;
 }
 
 .treasure:hover {
@@ -679,12 +685,14 @@ dialog .reference {
 }
 
 .quest-clue {
-    margin: 20px 0 !important;
-    padding: 13px 8px;
+    margin: 12px 0 !important;
+    padding: 10px 8px;
     border-top: 1px solid #d9b77533;
     border-bottom: 1px solid #d9b77533;
     color: #d6ba91;
     font-size: 12px !important;
+    line-height: 1.6;
+    white-space: normal;
 }
 
 /* 게임 진행 상황 버튼 */
@@ -802,14 +810,17 @@ dialog .reference {
 
 .secret-ticket p {
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.7;
+    margin: 8px 0;
+    white-space: normal;
 }
 
 .final-message {
     font-size: 17px !important;
     font-weight: 700;
-    line-height: 2 !important;
-    padding: 12px 0;
+    line-height: 1.6 !important;
+    padding: 4px 0;
+    margin: 10px 0 !important;
 }
 
 .ticket-bottom {
@@ -1144,7 +1155,7 @@ dialog .reference {
 
     <aside class="secret-note" aria-label="비밀 안내">
         <div class="secret-label">A LITTLE SECRET</div>
-        <p>이 팜플렛에는 작은 비밀이 숨겨져 있습니다. ✝</p>
+        <p>✝ 이 팜플렛에는 작은 비밀이 숨겨져 있습니다 ✝</p>
     </aside>
 
 </main>
