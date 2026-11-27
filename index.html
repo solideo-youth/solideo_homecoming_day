@@ -1,55 +1,499 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>솔리데오의 은밀한 연회</title>
+
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #f3ebdc; color: #604326; font-family: system-ui, sans-serif; }
-main { width: min(100%, 794px); margin: auto; }
-nav { display: flex; justify-content: center; gap: 4px; padding: 8px; }
-button { border: 0; background: transparent; color: inherit; font: inherit; padding: 10px 16px; min-height: 44px; cursor: pointer; border-radius: 24px; }
-button[aria-current="page"] { color: white; background: #725334; }
-section { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-section::-webkit-scrollbar { display: none; }
-img { display: block; width: 100%; flex: 0 0 100%; min-width: 0; height: auto; scroll-snap-align: start; scroll-snap-stop: always; }
-@media (min-width: 700px) { main { width: min(794px, max(445px, calc((100vh - 76px) * .707))); } }
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d4b580;
+    --cream: #f3ebdc;
+    --brown: #362419;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--cream);
+    font-family: Georgia, "Noto Serif KR", serif;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #846342 0%,
+            #503723 45%,
+            #281b13 100%
+        );
+    background-attachment: fixed;
+}
+
+/* 행사 제목 */
+header {
+    text-align: center;
+    padding: 28px 12px 16px;
+    animation: fadeUp .8s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(23px, 5vw, 35px);
+    font-weight: 500;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px auto 0;
+    color: var(--gold);
+    font-size: 10px;
+}
+
+.ornament::before,
+.ornament::after {
+    content: "";
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(
+        90deg, transparent, var(--gold), transparent
+    );
+}
+
+/* 전체 팜플렛 영역 */
+main {
+    width: min(100%, 794px);
+    margin: auto;
+    padding: 0 12px 22px;
+    animation: fadeUp .9s .15s ease both;
+}
+
+/* 상단 메뉴 */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px;
+    margin: 0 auto 16px;
+    border: 1px solid #d4b58040;
+    border-radius: 40px;
+    background: #ffffff0d;
+    backdrop-filter: blur(10px);
+}
+
+.tab {
+    border: 0;
+    background: transparent;
+    color: #e0caa7;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 11px 19px;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: 30px;
+    white-space: nowrap;
+    transition: all .3s ease;
+}
+
+.tab:hover {
+    background: #ffffff12;
+}
+
+.tab[aria-current="page"] {
+    color: var(--brown);
+    background: linear-gradient(
+        135deg, #ebd2a4, #b99256
+    );
+    box-shadow: 0 3px 12px #00000030;
+    font-weight: bold;
+}
+
+/* 이미지 팜플렛 */
+.viewer {
+    position: relative;
+}
+
+section {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: 6px;
+    box-shadow:
+        0 15px 45px #00000050,
+        0 0 0 1px #d4b58040;
+}
+
+section::-webkit-scrollbar {
+    display: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
+    height: auto;
+    object-fit: contain;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* 좌우 이동 버튼 */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d4b58070;
+    border-radius: 50%;
+    background: #604326bb;
+    backdrop-filter: blur(10px);
+    color: var(--gold);
+    font-size: 27px;
+    cursor: pointer;
+    transition: background .25s, opacity .25s;
+    display: none;
+}
+
+.arrow:hover {
+    background: #a17c4e;
+    color: white;
+}
+
+.arrow:disabled {
+    opacity: .2;
+    cursor: default;
+}
+
+.prev {
+    left: -62px;
+}
+
+.next {
+    right: -62px;
+}
+
+/* 페이지 표시 */
+.indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: #d4b58050;
+    cursor: pointer;
+    transition: width .3s, background .3s;
+}
+
+.dot.active {
+    width: 25px;
+    background: var(--gold);
+}
+
+.page-count {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.hint {
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    color: #d4b580a0;
+    margin-top: 10px;
+}
+
+.desktop-hint {
+    display: none;
+}
+
+/* 하단 문구 */
+footer {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #d4b58090;
+    padding: 5px 0 22px;
+}
+
+/* 등장 애니메이션 */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PC 및 태블릿 */
+@media (min-width: 700px) {
+    header {
+        padding-top: 20px;
+    }
+
+    main {
+        width: min(
+            794px,
+            max(360px, calc((100dvh - 240px) * .707))
+        );
+    }
+
+    .arrow {
+        display: block;
+    }
+
+    .mobile-hint {
+        display: none;
+    }
+
+    .desktop-hint {
+        display: block;
+    }
+}
+
+/* 작은 모바일 화면 */
+@media (max-width: 380px) {
+    .tab {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    header {
+        padding-top: 20px;
+    }
+}
+
+/* 애니메이션 최소화 설정 대응 */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
 </style>
 </head>
+
 <body>
+
+<header>
+    <div class="eyebrow">SOLI DEO GLORIA</div>
+    <h1>솔리데오의 은밀한 연회</h1>
+    <div class="subtitle">2026 HOMECOMING DAY</div>
+    <div class="ornament">◆</div>
+</header>
+
 <main aria-label="솔리데오 홈커밍데이">
-<nav aria-label="안내장 선택">
-<button aria-current="page">회장 환영사</button><button>식순</button><button>메뉴</button>
-</nav>
-<section tabindex="0" aria-label="홈커밍데이 안내장">
-<img width="794" height="1123" alt="회장 환영사 · 솔리데오 청년부 김유진 회장" src="welcome.jpg">
-<img width="794" height="1123" alt="식순" src="schedule.jpg">
-<img width="794" height="1123" alt="메뉴" src="menu.jpg">
-</section>
+
+    <nav aria-label="안내장 선택">
+        <button class="tab" aria-current="page">환영사</button>
+        <button class="tab">식순</button>
+        <button class="tab">메뉴</button>
+    </nav>
+
+    <div class="viewer">
+
+        <button class="arrow prev" aria-label="이전 페이지">
+            ‹
+        </button>
+
+        <section tabindex="0" aria-label="홈커밍데이 안내장">
+
+            <img
+                width="794"
+                height="1123"
+                alt="회장 환영사"
+                src="welcome.jpg"
+            >
+
+            <img
+                width="794"
+                height="1123"
+                alt="식순"
+                src="schedule.jpg"
+            >
+
+            <img
+                width="794"
+                height="1123"
+                alt="메뉴"
+                src="menu.jpg"
+            >
+
+        </section>
+
+        <button class="arrow next" aria-label="다음 페이지">
+            ›
+        </button>
+
+    </div>
+
+    <div class="indicators">
+        <button class="dot active" aria-label="1페이지"></button>
+        <button class="dot" aria-label="2페이지"></button>
+        <button class="dot" aria-label="3페이지"></button>
+    </div>
+
+    <div class="page-count">01 / 03</div>
+
+    <div class="hint mobile-hint">
+        ← 좌우로 밀어서 안내장을 확인하세요 →
+    </div>
+
+    <div class="hint desktop-hint">
+        ← 방향키 또는 화살표로 이동하세요 →
+    </div>
+
 </main>
+
+<footer>
+    SOLI DEO · HOMECOMING DAY
+</footer>
+
 <script>
 const gallery = document.querySelector('section');
-const buttons = [...document.querySelectorAll('button')];
+const tabs = [...document.querySelectorAll('.tab')];
+const dots = [...document.querySelectorAll('.dot')];
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+const pageCount = document.querySelector('.page-count');
+
+const totalPages = tabs.length;
+let activeIndex = 0;
+
 function currentPage() {
-  return Math.round(gallery.scrollLeft / gallery.clientWidth);
+    return Math.round(
+        gallery.scrollLeft / gallery.clientWidth
+    );
 }
-function showPage(index) {
-  gallery.scrollLeft = index * gallery.clientWidth;
+
+function showPage(index, smooth = true) {
+    index = Math.max(
+        0, Math.min(totalPages - 1, index)
+    );
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    gallery.scrollTo({
+        left: index * gallery.clientWidth,
+        behavior: smooth && !reducedMotion
+            ? 'smooth'
+            : 'instant'
+    });
 }
-buttons.forEach((button, index) => button.addEventListener('click', () => showPage(index)));
+
+function updateUI(index) {
+    activeIndex = index;
+
+    tabs.forEach((tab, i) => {
+        if (i === index) {
+            tab.setAttribute('aria-current', 'page');
+        } else {
+            tab.removeAttribute('aria-current');
+        }
+    });
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+    });
+
+    prev.disabled = index === 0;
+    next.disabled = index === totalPages - 1;
+
+    pageCount.textContent =
+        String(index + 1).padStart(2, '0') +
+        ' / ' +
+        String(totalPages).padStart(2, '0');
+}
+
+/* 상단 메뉴 */
+tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+        showPage(index);
+    });
+});
+
+/* 하단 페이지 표시 버튼 */
+dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        showPage(index);
+    });
+});
+
+/* 좌우 화살표 */
+prev.addEventListener('click', () => {
+    showPage(currentPage() - 1);
+});
+
+next.addEventListener('click', () => {
+    showPage(currentPage() + 1);
+});
+
+/* 모바일 스와이프 감지 */
 gallery.addEventListener('scroll', () => {
-  buttons.forEach((button, index) => {
-    if (index === currentPage()) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
-  });
-});
+    updateUI(currentPage());
+}, { passive: true });
+
+/* 키보드 이동 */
 document.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    showPage(currentPage() + (event.key === 'ArrowRight' ? 1 : -1));
-  }
+    if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showPage(currentPage() - 1);
+    }
+
+    if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPage(currentPage() + 1);
+    }
 });
+
+/* 화면 크기 변경 시 현재 페이지 유지 */
+window.addEventListener('resize', () => {
+    showPage(activeIndex, false);
+});
+
+updateUI(0);
 </script>
+
 </body>
 </html>
