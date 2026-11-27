@@ -12,81 +12,170 @@
 }
 
 :root {
-    --gold: #d4b580;
-    --cream: #f3ebdc;
-    --brown: #362419;
+    --gold: #d9b77c;
+    --cream: #f5e7d0;
 }
 
 body {
     margin: 0;
     min-height: 100dvh;
     color: var(--cream);
-    font-family: Georgia, "Noto Serif KR", serif;
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            #846342 0%,
-            #503723 45%,
-            #281b13 100%
-        );
+    font-family: Georgia, 'Noto Serif KR', serif;
+    background: radial-gradient(
+        ellipse at top,
+        #82603e,
+        #3c291d 45%,
+        #211710
+    );
     background-attachment: fixed;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
 }
 
 /* 행사 제목 */
 header {
     text-align: center;
-    padding: 28px 12px 16px;
-    animation: fadeUp .8s ease both;
+    padding: 28px 12px 12px;
+    animation: rise .8s both;
 }
 
-.eyebrow {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 5px;
-}
-
-h1 {
-    margin: 12px 0 8px;
-    font-size: clamp(23px, 5vw, 35px);
-    font-weight: 500;
-    letter-spacing: -1px;
-}
-
-.subtitle {
+.eyebrow,
+.subtitle,
+.kicker {
     color: var(--gold);
     font-size: 10px;
     letter-spacing: 3px;
 }
 
+h1 {
+    font-size: clamp(23px, 5vw, 35px);
+    font-weight: 500;
+    margin: 12px 0;
+}
+
 .ornament {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     gap: 12px;
-    margin: 16px auto 0;
-    color: var(--gold);
-    font-size: 10px;
+    margin: 12px auto;
 }
 
 .ornament::before,
 .ornament::after {
-    content: "";
-    width: 65px;
+    content: '';
     height: 1px;
+    width: 65px;
     background: linear-gradient(
         90deg, transparent, var(--gold), transparent
     );
 }
 
-/* 전체 팜플렛 영역 */
-main {
-    width: min(100%, 794px);
-    margin: auto;
-    padding: 0 12px 22px;
-    animation: fadeUp .9s .15s ease both;
+.secret {
+    background: none;
+    border: 0;
+    color: var(--gold);
+    padding: 8px;
+    transition: transform .3s;
 }
 
-/* 상단 메뉴 */
+.secret:hover {
+    transform: rotate(45deg);
+}
+
+.secret:active {
+    transform: scale(1.5);
+    filter: drop-shadow(0 0 8px gold);
+}
+
+/* 전체 레이아웃 */
+main {
+    width: min(100%, 794px);
+    padding: 0 12px 24px;
+    margin: auto;
+    animation: rise .9s .12s both;
+}
+
+/* 행사 시작 안내 */
+.panel {
+    border: 1px solid #d9b77555;
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg, #ffffff0d, #00000022
+    );
+    padding: 18px;
+    margin: 0 0 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px #0002;
+}
+
+.panel h2 {
+    font-weight: 500;
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.panel p {
+    font: 13px/1.7 system-ui, sans-serif;
+    color: #e4c9a5;
+    margin: 8px 0;
+}
+
+/* 카운트다운 */
+.clock {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px auto;
+}
+
+.clock div {
+    flex: 1;
+    max-width: 90px;
+    padding: 10px 4px;
+    border: 1px solid #d9b77544;
+    border-radius: 8px;
+    background: #0002;
+}
+
+.clock strong {
+    display: block;
+    font-size: 25px;
+    font-weight: normal;
+    color: #f3d6a1;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock small {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+.activities {
+    border-top: 1px solid #d9b77533;
+    padding-top: 8px;
+    text-align: left;
+}
+
+.activities p {
+    margin: 7px 0;
+}
+
+.activities b {
+    color: #f2dfbd;
+}
+
+/* 팜플렛 메뉴 */
 nav {
     display: flex;
     justify-content: center;
@@ -94,41 +183,41 @@ nav {
     width: fit-content;
     max-width: 100%;
     padding: 5px;
-    margin: 0 auto 16px;
-    border: 1px solid #d4b58040;
+    margin: 0 auto 15px;
+    border: 1px solid #d9b77544;
     border-radius: 40px;
     background: #ffffff0d;
-    backdrop-filter: blur(10px);
 }
 
 .tab {
     border: 0;
     background: transparent;
-    color: #e0caa7;
-    font-family: inherit;
-    font-size: 13px;
-    padding: 11px 19px;
+    padding: 11px 16px;
     min-height: 44px;
-    cursor: pointer;
+    font-size: 13px;
     border-radius: 30px;
     white-space: nowrap;
-    transition: all .3s ease;
+    transition: .3s;
 }
 
-.tab:hover {
-    background: #ffffff12;
-}
-
-.tab[aria-current="page"] {
-    color: var(--brown);
+.tab[aria-current="page"],
+.gold {
     background: linear-gradient(
-        135deg, #ebd2a4, #b99256
+        135deg, #f0d9ab, #b38b4d
     );
-    box-shadow: 0 3px 12px #00000030;
-    font-weight: bold;
+    color: #382619;
+    box-shadow: 0 3px 12px #0003;
 }
 
-/* 이미지 팜플렛 */
+.gold {
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 22px;
+    min-height: 44px;
+    font-size: 13px;
+}
+
+/* 팜플렛 이미지 */
 .viewer {
     position: relative;
 }
@@ -141,15 +230,15 @@ section {
     scrollbar-width: none;
     border-radius: 6px;
     box-shadow:
-        0 15px 45px #00000050,
-        0 0 0 1px #d4b58040;
+        0 15px 45px #0005,
+        0 0 0 1px #d9b77544;
 }
 
 section::-webkit-scrollbar {
     display: none;
 }
 
-img {
+section img {
     display: block;
     width: 100%;
     flex: 0 0 100%;
@@ -160,27 +249,19 @@ img {
     scroll-snap-stop: always;
 }
 
-/* 좌우 이동 버튼 */
+/* 좌우 화살표 */
 .arrow {
+    display: none;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border: 1px solid #d4b58070;
+    border: 1px solid #d9b77566;
     border-radius: 50%;
     background: #604326bb;
-    backdrop-filter: blur(10px);
     color: var(--gold);
+    width: 44px;
+    height: 44px;
     font-size: 27px;
-    cursor: pointer;
-    transition: background .25s, opacity .25s;
-    display: none;
-}
-
-.arrow:hover {
-    background: #a17c4e;
-    color: white;
 }
 
 .arrow:disabled {
@@ -189,72 +270,326 @@ img {
 }
 
 .prev {
-    left: -62px;
+    left: -57px;
 }
 
 .next {
-    right: -62px;
+    right: -57px;
 }
 
 /* 페이지 표시 */
 .indicators {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 9px;
-    margin-top: 20px;
+    gap: 2px;
+    margin: 12px 0 0;
 }
 
 .dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border: none;
-    border-radius: 10px;
-    background: #d4b58050;
-    cursor: pointer;
-    transition: width .3s, background .3s;
+    border: 0;
+    background: none;
+    width: 34px;
+    height: 30px;
+    padding: 10px 5px;
 }
 
-.dot.active {
-    width: 25px;
+.dot::before {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 8px;
+    background: #d9b77555;
+    margin: auto;
+    transition: .3s;
+}
+
+.dot.active::before {
+    width: 24px;
     background: var(--gold);
 }
 
-.page-count {
+.page-count,
+.hint,
+footer {
     text-align: center;
     font-size: 11px;
     color: var(--gold);
-    letter-spacing: 3px;
-    margin-top: 10px;
+    letter-spacing: 2px;
 }
 
 .hint {
-    text-align: center;
+    letter-spacing: 0;
+    margin: 10px 0 22px;
+    color: #d9b775aa;
     font-family: system-ui, sans-serif;
-    font-size: 11px;
-    color: #d4b580a0;
-    margin-top: 10px;
 }
 
-.desktop-hint {
-    display: none;
-}
-
-/* 하단 문구 */
 footer {
-    text-align: center;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: #d4b58090;
-    padding: 5px 0 22px;
+    padding: 0 0 85px;
 }
 
-/* 등장 애니메이션 */
-@keyframes fadeUp {
+/* 말씀 뽑기 플로팅 아이콘 */
+.verse-fab {
+    position: fixed;
+    z-index: 5;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e7c78d;
+    border-radius: 50%;
+    color: #f4d9a6;
+    background: radial-gradient(
+        circle at 30% 20%, #785b3c, #352318
+    );
+    box-shadow:
+        0 5px 24px #0007,
+        inset 0 0 0 4px #d9b77515;
+    transition: transform .25s;
+}
+
+.verse-fab:hover {
+    transform: translateY(-4px);
+}
+
+.verse-fab svg {
+    width: 29px;
+    height: 29px;
+}
+
+/* 팝업 공통 */
+dialog {
+    width: min(90vw, 410px);
+    border: 1px solid #b8975f;
+    border-radius: 15px;
+    padding: 30px 24px;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at top, #684b31, #302117
+    );
+    color: var(--cream);
+    box-shadow: 0 20px 80px #0009;
+    overflow: hidden;
+}
+
+dialog::backdrop {
+    background: #160f0bd9;
+    backdrop-filter: blur(5px);
+}
+
+dialog[open] {
+    animation: rise .35s both;
+}
+
+dialog h2 {
+    font-weight: normal;
+    font-size: 23px;
+}
+
+dialog p {
+    line-height: 1.9;
+    white-space: pre-line;
+    position: relative;
+    z-index: 1;
+}
+
+dialog .reference {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.dismiss {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    z-index: 3;
+}
+
+.close {
+    margin-top: 14px;
+}
+
+/* 말씀 카드 */
+.card-art {
+    font-size: 38px;
+    color: #a47b43;
+    line-height: 1;
+    margin: 8px 0 20px;
+}
+
+#message {
+    background: linear-gradient(
+        145deg, #fff3d9, #e6d1aa
+    );
+    color: #51371f;
+    border: 5px double #a68a58;
+    border-radius: 5px;
+    padding: 35px 22px 25px;
+}
+
+#message .kicker,
+#message .reference {
+    color: #795a30;
+}
+
+#message h2 {
+    font-size: 17px;
+}
+
+#messageText {
+    font-size: clamp(20px, 5vw, 27px);
+    line-height: 1.7;
+    margin: 25px 0;
+    word-break: keep-all;
+}
+
+#message .reference {
+    border-top: 1px solid #b89b6b;
+    padding-top: 15px;
+}
+
+.redraw {
+    display: block;
+    margin: 20px auto 0;
+    background: none;
+    border: 0;
+    color: #795a30;
+    font-size: 13px;
+    padding: 10px;
+}
+
+/* 이스터에그 암호 해제 */
+#vault {
+    max-height: 90dvh;
+    overflow: auto;
+}
+
+.lock-target {
+    letter-spacing: 10px;
+    color: #e4c48b;
+    font-size: 23px;
+    margin: 20px 0;
+}
+
+.lock-dials {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.lock-dials button {
+    width: 65px;
+    height: 72px;
+    border: 3px double #c9a46a;
+    border-radius: 9px;
+    background: linear-gradient(
+        #39281c, #745335, #39281c
+    );
+    color: #f3d6a0;
+    font-size: 31px;
+    box-shadow: inset 0 0 12px #0005;
+}
+
+.lock-dials button:active {
+    transform: scale(.92);
+}
+
+.lock-hint {
+    font-size: 12px;
+    color: #d9b77c;
+}
+
+/* 비밀 초대장 */
+.secret-ticket {
+    position: relative;
+    background: linear-gradient(
+        135deg, #f5e5c6, #d9bc88
+    );
+    color: #55381f;
+    padding: 24px 12px;
+    border: 4px double #987342;
+    animation: rise .65s both;
+}
+
+.ticket-top,
+.ticket-bottom {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #75552e;
+}
+
+.ticket-number {
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+.secret-ticket h2 {
+    letter-spacing: 3px;
+    font-size: 24px;
+}
+
+.ticket-stamp {
+    display: inline-grid;
+    place-items: center;
+    border: 3px double #884239;
+    color: #884239;
+    border-radius: 50%;
+    width: 78px;
+    height: 78px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transform: rotate(-12deg);
+}
+
+.secret-ticket p {
+    font-size: 14px;
+    word-break: keep-all;
+}
+
+.ticket-bottom {
+    border-top: 1px dashed #987342;
+    padding: 15px 0;
+    letter-spacing: 0;
+}
+
+/* 황금빛 반짝이 효과 */
+.spark {
+    position: absolute;
+    pointer-events: none;
+    color: #f1d49a;
+    animation: burst 1.2s ease-out both;
+    left: 50%;
+    top: 45%;
+    z-index: 2;
+}
+
+@keyframes burst {
+    from {
+        transform: translate(0, 0) scale(.3);
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate(var(--x), var(--y))
+            rotate(120deg);
+        opacity: 0;
+    }
+}
+
+@keyframes rise {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(15px);
     }
 
     to {
@@ -263,28 +598,20 @@ footer {
     }
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* PC 및 태블릿 */
 @media (min-width: 700px) {
-    header {
-        padding-top: 20px;
-    }
-
     main {
         width: min(
             794px,
-            max(360px, calc((100dvh - 240px) * .707))
+            max(445px, calc((100dvh - 180px) * .707))
         );
     }
 
     .arrow {
-        display: block;
-    }
-
-    .mobile-hint {
-        display: none;
-    }
-
-    .desktop-hint {
         display: block;
     }
 }
@@ -292,21 +619,22 @@ footer {
 /* 작은 모바일 화면 */
 @media (max-width: 380px) {
     .tab {
-        padding: 10px 14px;
-        font-size: 12px;
-    }
-
-    header {
-        padding-top: 20px;
+        padding: 10px 13px;
     }
 }
 
-/* 애니메이션 최소화 설정 대응 */
+/* 애니메이션 최소화 설정 */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
+    }
+
+    .spark {
+        display: none;
     }
 }
 </style>
@@ -314,21 +642,75 @@ footer {
 
 <body>
 
+<!-- 행사 제목 -->
 <header>
     <div class="eyebrow">SUNGIN SOLIDEO</div>
+
     <h1>솔리데오의 은밀한 연회</h1>
+
     <div class="subtitle">2026 HOMECOMING DAY</div>
-    <div class="ornament">◆</div>
+
+    <div class="ornament">
+        <button class="secret" aria-label="연회 장식">
+            ◆
+        </button>
+    </div>
 </header>
 
-<main aria-label="솔리데오 홈커밍데이">
+<main>
 
+    <!-- 행사 시작 안내 -->
+    <div class="panel" id="waiting">
+
+        <div class="kicker">BEFORE THE BANQUET</div>
+
+        <h2>행사가 곧 시작됩니다</h2>
+
+        <p>11월 29일 · 오후 1시 시작</p>
+
+        <div class="clock">
+            <div>
+                <strong id="hh">00</strong>
+                <small>HOURS</small>
+            </div>
+
+            <div>
+                <strong id="mm">00</strong>
+                <small>MINUTES</small>
+            </div>
+
+            <div>
+                <strong id="ss">00</strong>
+                <small>SECONDS</small>
+            </div>
+        </div>
+
+        <p>연회가 시작되기 전, 잠시 여유를 즐겨주세요.</p>
+
+        <div class="activities">
+            <p>
+                ✦ <b>작은 즐거움</b><br>
+                준비된 윌리를 찾아라와 스도쿠를 즐겨보세요.
+            </p>
+
+            <p>
+                ✦ <b>달콤한 기다림</b><br>
+                준비된 음료와 간식을 자유롭게 즐겨주세요.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- 팜플렛 메뉴 -->
     <nav aria-label="안내장 선택">
         <button class="tab" aria-current="page">환영사</button>
+
         <button class="tab">식순</button>
+
         <button class="tab">메뉴</button>
     </nav>
 
+    <!-- 팜플렛 이미지 -->
     <div class="viewer">
 
         <button class="arrow prev" aria-label="이전 페이지">
@@ -336,11 +718,10 @@ footer {
         </button>
 
         <section tabindex="0" aria-label="홈커밍데이 안내장">
-
             <img
                 width="794"
                 height="1123"
-                alt="회장 환영사"
+                alt="환영사"
                 src="welcome.jpg"
             >
 
@@ -357,7 +738,6 @@ footer {
                 alt="메뉴"
                 src="menu.jpg"
             >
-
         </section>
 
         <button class="arrow next" aria-label="다음 페이지">
@@ -374,59 +754,179 @@ footer {
 
     <div class="page-count">01 / 03</div>
 
-    <div class="hint mobile-hint">
-        ← 좌우로 밀어서 안내장을 확인하세요 →
-    </div>
-
-    <div class="hint desktop-hint">
-        ← 방향키 또는 화살표로 이동하세요 →
+    <div class="hint">
+        ← 좌우로 이동하여 안내장을 확인하세요 →
     </div>
 
 </main>
 
 <footer>
-    SOLIDEO · HOMECOMING DAY
+    SOLI DEO · HOMECOMING DAY
 </footer>
 
+<!-- 우측 하단 말씀 뽑기 아이콘 -->
+<button
+    class="verse-fab"
+    id="openLetter"
+    aria-label="말씀 뽑기"
+    title="말씀 뽑기"
+>
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path
+            d="M5 7h8c2 0 3 1 3 3 0-2 1-3 3-3h8v18h-8c-2 0-3 1-3 2-1-1-2-2-4-2H5z"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+        />
+        <path
+            d="M16 10v17M9 12h3m-3 4h3m8-4h3m-3 4h3"
+            stroke="currentColor"
+            stroke-width="1.2"
+        />
+        <path
+            d="M27 1v8m-4-4h8"
+            stroke="currentColor"
+            stroke-width="1.2"
+        />
+    </svg>
+</button>
+
+<!-- 말씀 뽑기 팝업 -->
+<dialog id="message" aria-labelledby="messageTitle">
+
+    <button class="dismiss" aria-label="닫기">×</button>
+
+    <div class="card-art" aria-hidden="true">✧</div>
+
+    <div class="kicker" id="kind"></div>
+
+    <h2 id="messageTitle"></h2>
+
+    <p id="messageText"></p>
+
+    <div class="reference" id="reference"></div>
+
+    <button class="redraw" id="redraw">
+        다른 말씀 뽑기 ↻
+    </button>
+
+    <form method="dialog">
+        <button class="gold close">
+            닫기
+        </button>
+    </form>
+
+</dialog>
+
+<!-- 이스터에그 -->
+<dialog id="vault" aria-labelledby="vaultTitle">
+
+    <button class="dismiss" aria-label="닫기">×</button>
+
+    <div class="kicker">THE SECRET SOCIETY · 2026</div>
+
+    <h2 id="vaultTitle">비밀의 문을 발견했습니다</h2>
+
+    <p class="vault-guide">
+        문을 열려면 황금 문양을 맞춰주세요.
+    </p>
+
+    <div
+        class="lock-target"
+        aria-label="맞춰야 할 문양: 별, 다이아몬드, 하트"
+    >
+        ★ ◆ ♥
+    </div>
+
+    <div class="lock-dials">
+        <button aria-label="첫 번째 문양">★</button>
+        <button aria-label="두 번째 문양">♥</button>
+        <button aria-label="세 번째 문양">✦</button>
+    </div>
+
+    <p class="lock-hint" role="status">
+        문양을 눌러 돌려보세요.
+    </p>
+
+    <button class="gold unlock">
+        비밀의 문 열기
+    </button>
+
+    <!-- 암호 해제 성공 시 표시 -->
+    <div class="secret-ticket" hidden>
+
+        <div class="ticket-top">
+            ✦　SUNGIN SOLIDEO　✦
+        </div>
+
+        <div class="ticket-number">No. 1129</div>
+
+        <h2>HIDDEN GUEST</h2>
+
+        <div class="ticket-stamp">
+            SECRET<br>FOUND
+        </div>
+
+        <p>숨겨진 메시지를 발견하셨군요!</p>
+
+        <p>
+            오랜만이어도, 처음이어도 괜찮아요.<br>
+            당신의 자리는 언제나 소중합니다.
+        </p>
+
+        <div class="ticket-bottom">
+            당신은 오늘의 귀한 손님입니다.
+        </div>
+
+        <form method="dialog">
+            <button class="gold">
+                돌아가기
+            </button>
+        </form>
+
+    </div>
+
+</dialog>
+
 <script>
+
+/* ========================================
+   1. 팜플렛 슬라이드
+======================================== */
+
 const gallery = document.querySelector('section');
 const tabs = [...document.querySelectorAll('.tab')];
 const dots = [...document.querySelectorAll('.dot')];
 const prev = document.querySelector('.prev');
 const next = document.querySelector('.next');
-const pageCount = document.querySelector('.page-count');
 
-const totalPages = tabs.length;
-let activeIndex = 0;
+let active = 0;
 
-function currentPage() {
-    return Math.round(
-        gallery.scrollLeft / gallery.clientWidth
+const reduce = () =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function page() {
+    return Math.max(
+        0,
+        Math.min(
+            2,
+            Math.round(gallery.scrollLeft / gallery.clientWidth)
+        )
     );
 }
 
-function showPage(index, smooth = true) {
-    index = Math.max(
-        0, Math.min(totalPages - 1, index)
-    );
-
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
-
+function go(i, smooth = true) {
     gallery.scrollTo({
-        left: index * gallery.clientWidth,
-        behavior: smooth && !reducedMotion
-            ? 'smooth'
-            : 'instant'
+        left: Math.max(0, Math.min(2, i)) * gallery.clientWidth,
+        behavior: smooth && !reduce() ? 'smooth' : 'instant'
     });
 }
 
-function updateUI(index) {
-    activeIndex = index;
+function update() {
+    active = page();
 
     tabs.forEach((tab, i) => {
-        if (i === index) {
+        if (i === active) {
             tab.setAttribute('aria-current', 'page');
         } else {
             tab.removeAttribute('aria-current');
@@ -434,65 +934,333 @@ function updateUI(index) {
     });
 
     dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
+        dot.classList.toggle('active', i === active);
+        dot.setAttribute('aria-pressed', String(i === active));
     });
 
-    prev.disabled = index === 0;
-    next.disabled = index === totalPages - 1;
+    prev.disabled = active === 0;
+    next.disabled = active === 2;
 
-    pageCount.textContent =
-        String(index + 1).padStart(2, '0') +
-        ' / ' +
-        String(totalPages).padStart(2, '0');
+    document.querySelector('.page-count').textContent =
+        `0${active + 1} / 03`;
 }
 
-/* 상단 메뉴 */
-tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-        showPage(index);
-    });
+tabs.forEach((tab, i) => {
+    tab.onclick = () => go(i);
 });
 
-/* 하단 페이지 표시 버튼 */
-dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-        showPage(index);
-    });
+dots.forEach((dot, i) => {
+    dot.onclick = () => go(i);
 });
 
-/* 좌우 화살표 */
-prev.addEventListener('click', () => {
-    showPage(currentPage() - 1);
+prev.onclick = () => go(page() - 1);
+next.onclick = () => go(page() + 1);
+
+gallery.addEventListener('scroll', update, {
+    passive: true
 });
 
-next.addEventListener('click', () => {
-    showPage(currentPage() + 1);
-});
-
-/* 모바일 스와이프 감지 */
-gallery.addEventListener('scroll', () => {
-    updateUI(currentPage());
-}, { passive: true });
-
-/* 키보드 이동 */
-document.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        showPage(currentPage() - 1);
+document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) {
+        return;
     }
 
-    if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        showPage(currentPage() + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+
+        go(
+            page() + (e.key === 'ArrowRight' ? 1 : -1)
+        );
     }
 });
 
-/* 화면 크기 변경 시 현재 페이지 유지 */
 window.addEventListener('resize', () => {
-    showPage(activeIndex, false);
+    go(active, false);
 });
 
-updateUI(0);
+update();
+
+
+/* ========================================
+   2. 행사 카운트다운
+======================================== */
+
+const start = new Date(
+    '2026-11-29T13:00:00+09:00'
+).getTime();
+
+const end = new Date(
+    '2026-11-29T15:00:00+09:00'
+).getTime();
+
+function tick() {
+    const now = Date.now();
+    const left = Math.ceil((start - now) / 1000);
+
+    const waiting = document.querySelector('#waiting');
+
+    // 행사 시작 이후
+    if (left <= 0) {
+
+        // 행사 진행 중
+        if (now < end) {
+            waiting.innerHTML = `
+                <div class="kicker">
+                    WELCOME TO THE BANQUET
+                </div>
+                <h2>
+                    솔리데오의 은밀한 연회에<br>
+                    오신 것을 환영합니다
+                </h2>
+                <p>
+                    함께하는 이 시간이 기쁨으로
+                    가득하기를 바랍니다.
+                </p>
+            `;
+        }
+
+        // 행사 종료 이후
+        else {
+            waiting.innerHTML = `
+                <div class="kicker">
+                    THANK YOU FOR JOINING US
+                </div>
+                <h2>함께해 주셔서 감사합니다</h2>
+                <p>
+                    오늘의 기쁨을 오래
+                    간직하시기를 바랍니다.
+                </p>
+            `;
+        }
+
+        return;
+    }
+
+    const pad = n => String(n).padStart(2, '0');
+
+    document.querySelector('#hh').textContent =
+        pad(Math.floor(left / 3600));
+
+    document.querySelector('#mm').textContent =
+        pad(Math.floor(left % 3600 / 60));
+
+    document.querySelector('#ss').textContent =
+        pad(left % 60);
+}
+
+tick();
+setInterval(tick, 1000);
+
+
+/* ========================================
+   3. 랜덤 말씀 뽑기
+======================================== */
+
+const verses = [
+    [
+        '너희 모든 일을 사랑으로 행하라',
+        '고린도전서 16:14'
+    ],
+    [
+        '항상 기뻐하라',
+        '데살로니가전서 5:16'
+    ],
+    [
+        '우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라',
+        '요한일서 4:19'
+    ],
+    [
+        '사랑하는 자여 네 영혼이 잘됨 같이 네가 범사에 잘되고 강건하기를 내가 간구하노라',
+        '요한삼서 1:2'
+    ],
+    [
+        '여호와는 네게 복을 주시고 너를 지키시기를 원하며',
+        '민수기 6:24'
+    ],
+    [
+        '서로 돌아보아 사랑과 선행을 격려하며',
+        '히브리서 10:24'
+    ],
+    [
+        '그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일이 염려할 것이요 한 날의 괴로움은 그 날로 족하니라',
+        '마태복음 6:34'
+    ]
+];
+
+let chosen = -1;
+
+const dialog = document.querySelector('#message');
+const vault = document.querySelector('#vault');
+
+function draw() {
+
+    // 직전에 뽑은 말씀은 제외
+    let n = Math.floor(
+        Math.random() *
+        (verses.length - (chosen >= 0 ? 1 : 0))
+    );
+
+    if (chosen >= 0 && n >= chosen) {
+        n++;
+    }
+
+    chosen = n;
+
+    document.querySelector('#kind').textContent =
+        'A VERSE FOR YOU';
+
+    document.querySelector('#messageTitle').textContent =
+        '오늘의 말씀';
+
+    document.querySelector('#messageText').textContent =
+        '“' + verses[chosen][0] + '”';
+
+    document.querySelector('#reference').textContent =
+        verses[chosen][1];
+}
+
+document.querySelector('#openLetter').onclick = () => {
+    draw();
+    dialog.showModal();
+};
+
+document.querySelector('#redraw').onclick = draw;
+
+
+/* ========================================
+   4. 팝업 닫기
+======================================== */
+
+document.querySelectorAll('.dismiss').forEach(button => {
+    button.onclick = () => {
+        button.closest('dialog').close();
+    };
+});
+
+
+/* ========================================
+   5. 황금빛 반짝이 애니메이션
+======================================== */
+
+function sparkle(element) {
+
+    if (reduce()) {
+        return;
+    }
+
+    for (let i = 0; i < 30; i++) {
+
+        const spark = document.createElement('span');
+
+        spark.className = 'spark';
+        spark.textContent = i % 2 ? '✦' : '·';
+
+        const angle = i * Math.PI / 15;
+        const radius = 70 + Math.random() * 170;
+
+        spark.style.setProperty(
+            '--x',
+            Math.cos(angle) * radius + 'px'
+        );
+
+        spark.style.setProperty(
+            '--y',
+            Math.sin(angle) * radius + 'px'
+        );
+
+        element.append(spark);
+
+        setTimeout(() => spark.remove(), 1300);
+    }
+}
+
+
+/* ========================================
+   6. 이스터에그 진입
+   상단 다이아몬드를 연속 3회 클릭
+======================================== */
+
+let taps = 0;
+let last = 0;
+
+document.querySelector('.secret').onclick = () => {
+
+    const now = Date.now();
+
+    if (now - last > 2500) {
+        taps = 0;
+    }
+
+    last = now;
+
+    if (++taps === 3) {
+        taps = 0;
+        vault.showModal();
+    }
+};
+
+
+/* ========================================
+   7. 비밀 암호 해제 게임
+======================================== */
+
+const symbols = ['★', '◆', '♥'];
+const target = [0, 1, 2];
+const values = [1, 2, 0];
+
+const dials = [
+    ...document.querySelectorAll('.lock-dials button')
+];
+
+dials.forEach((button, i) => {
+
+    button.onclick = () => {
+
+        values[i] = (values[i] + 1) % 3;
+
+        button.textContent = symbols[values[i]];
+
+        button.setAttribute(
+            'aria-label',
+            `${i + 1}번째 문양: ${
+                ['별', '다이아몬드', '하트'][values[i]]
+            }`
+        );
+
+        document.querySelector('.lock-hint').textContent =
+            '문양을 눌러 돌려보세요.';
+    };
+});
+
+document.querySelector('.unlock').onclick = () => {
+
+    const success = values.every(
+        (value, i) => value === target[i]
+    );
+
+    // 암호 불일치
+    if (!success) {
+        document.querySelector('.lock-hint').textContent =
+            '아직 문이 잠겨 있어요. 위의 문양과 맞춰보세요!';
+
+        return;
+    }
+
+    // 암호 해제 성공
+    vault.querySelectorAll(
+        ':scope > :not(.dismiss):not(.secret-ticket)'
+    ).forEach(element => {
+        element.hidden = true;
+    });
+
+    vault.querySelector('.secret-ticket').hidden = false;
+
+    vault.setAttribute('aria-label', '숨겨진 초대장');
+    vault.removeAttribute('aria-labelledby');
+
+    sparkle(vault);
+};
+
 </script>
 
 </body>
