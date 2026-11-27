@@ -95,21 +95,87 @@ h1 {
 }
 
 .secret {
+    position: relative;
+    isolation: isolate;
     background: none;
     border: 0;
-    color: var(--gold);
+    color: #ecd3a1;
     width: 44px;
     height: 44px;
-    font-size: 17px;
-    transition: transform .3s;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    line-height: 1;
+    transition:
+        transform .18s ease,
+        color .25s ease,
+        filter .25s ease;
+    text-shadow: 0 0 10px rgba(236, 211, 161, .28);
+}
+
+.secret::before,
+.secret::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.secret::before {
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(
+        circle,
+        rgba(217, 183, 124, .34) 0%,
+        rgba(217, 183, 124, .08) 45%,
+        rgba(217, 183, 124, 0) 75%
+    );
+    animation: secretBreath 2.2s ease-in-out infinite;
+}
+
+.secret::after {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(217, 183, 124, .22);
+    opacity: .55;
 }
 
 .secret:hover {
-    filter: drop-shadow(0 0 8px #d9b77c);
+    color: #f6dfb4;
+    filter: drop-shadow(0 0 12px rgba(217, 183, 124, .75));
+    transform: scale(1.08);
 }
 
 .secret:active {
-    transform: scale(1.4);
+    transform: scale(1.15);
+}
+
+/* 1번 눌렀을 때 */
+.secret.tap-1 {
+    animation: secretTap1 .34s ease;
+}
+
+/* 2번 눌렀을 때 */
+.secret.tap-2 {
+    animation: secretTap2 .45s ease;
+}
+
+.secret.tap-2::after {
+    animation: secretRing .45s ease;
+}
+
+/* 3번 눌렀을 때 */
+.secret.tap-3 {
+    color: #ffe8bd;
+    filter: drop-shadow(0 0 16px rgba(217, 183, 124, .95));
+    animation: secretTap3 .58s ease;
+}
+
+.secret.tap-3::after {
+    animation: secretRingStrong .6s ease;
 }
 
 /* 전체 레이아웃 */
@@ -874,6 +940,83 @@ dialog .reference {
 }
 
 /* PC 및 태블릿 */
+
+@keyframes secretBreath {
+    0%, 100% {
+        transform: scale(.92);
+        opacity: .75;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+@keyframes secretTap1 {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.28);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes secretTap2 {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(1.33) rotate(-8deg);
+    }
+    70% {
+        transform: scale(1.12) rotate(6deg);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes secretTap3 {
+    0% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.38);
+    }
+    55% {
+        transform: scale(1.16);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes secretRing {
+    0% {
+        transform: scale(.8);
+        opacity: .8;
+    }
+    100% {
+        transform: scale(1.55);
+        opacity: 0;
+    }
+}
+
+@keyframes secretRingStrong {
+    0% {
+        transform: scale(.75);
+        opacity: 1;
+        border-color: rgba(217, 183, 124, .65);
+    }
+    100% {
+        transform: scale(1.85);
+        opacity: 0;
+        border-color: rgba(217, 183, 124, 0);
+    }
+}
 
 @media (min-width: 700px) {
     main {
@@ -2090,6 +2233,21 @@ function getNextHint() {
 let taps = 0;
 let last = 0;
 
+const secretButton = document.querySelector('.secret');
+
+function flashSecret(level) {
+    secretButton.classList.remove('tap-1', 'tap-2', 'tap-3');
+
+    /* 같은 애니메이션 다시 실행되게 강제 리플로우 */
+    void secretButton.offsetWidth;
+
+    secretButton.classList.add(`tap-${level}`);
+
+    setTimeout(() => {
+        secretButton.classList.remove('tap-1', 'tap-2', 'tap-3');
+    }, 650);
+}
+
 document.querySelector('.secret').onclick = () => {
 
     const now = Date.now();
@@ -2099,19 +2257,18 @@ document.querySelector('.secret').onclick = () => {
     }
 
     last = now;
-
     taps++;
 
-    if (taps === 3) {
+    flashSecret(Math.min(taps, 3));
 
+    if (taps === 3) {
         taps = 0;
 
-        updateQuest();
-
-        questDialog.showModal();
-
-        sparkle(questDialog, 20);
-
+        setTimeout(() => {
+            updateQuest();
+            questDialog.showModal();
+            sparkle(questDialog, 20);
+        }, 140);
     }
 
 };
