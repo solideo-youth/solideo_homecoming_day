@@ -4,7 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#352419">
 <title>솔리데오의 은밀한 연회</title>
+
+<!-- 모바일 및 PC 공통 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -14,13 +20,15 @@
 :root {
     --gold: #d9b77c;
     --cream: #f5e7d0;
+    --font: 'Cormorant Garamond', 'Noto Serif KR', serif;
 }
 
 body {
     margin: 0;
     min-height: 100dvh;
     color: var(--cream);
-    font-family: Georgia, 'Noto Serif KR', serif;
+    font-family: var(--font);
+    -webkit-text-size-adjust: 100%;
     background: radial-gradient(
         ellipse at top,
         #82603e,
@@ -34,6 +42,7 @@ button {
     font: inherit;
     cursor: pointer;
     color: inherit;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible {
@@ -41,7 +50,12 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
+h1, h2, h3, p {
+    word-break: keep-all;
+}
+
 /* 행사 제목 */
+
 header {
     text-align: center;
     padding: 28px 12px 12px;
@@ -52,13 +66,14 @@ header {
 .subtitle,
 .kicker {
     color: var(--gold);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 3px;
+    font-weight: 600;
 }
 
 h1 {
     font-size: clamp(23px, 5vw, 35px);
-    font-weight: 500;
+    font-weight: 600;
     margin: 12px 0;
 }
 
@@ -84,20 +99,22 @@ h1 {
     background: none;
     border: 0;
     color: var(--gold);
-    padding: 8px;
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
     transition: transform .3s;
 }
 
 .secret:hover {
-    transform: rotate(45deg);
+    filter: drop-shadow(0 0 8px #d9b77c);
 }
 
 .secret:active {
-    transform: scale(1.5);
-    filter: drop-shadow(0 0 8px gold);
+    transform: scale(1.4);
 }
 
 /* 전체 레이아웃 */
+
 main {
     width: min(100%, 794px);
     padding: 0 12px 24px;
@@ -106,6 +123,7 @@ main {
 }
 
 /* 행사 시작 안내 */
+
 .panel {
     border: 1px solid #d9b77555;
     border-radius: 14px;
@@ -119,18 +137,21 @@ main {
 }
 
 .panel h2 {
-    font-weight: 500;
+    font-weight: 600;
     font-size: 21px;
     margin: 10px 0;
 }
 
 .panel p {
-    font: 13px/1.7 system-ui, sans-serif;
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.9;
     color: #e4c9a5;
     margin: 8px 0;
 }
 
 /* 카운트다운 */
+
 .clock {
     display: flex;
     justify-content: center;
@@ -149,14 +170,14 @@ main {
 
 .clock strong {
     display: block;
-    font-size: 25px;
-    font-weight: normal;
+    font-size: 34px;
+    font-weight: 500;
     color: #f3d6a1;
     font-variant-numeric: tabular-nums;
 }
 
 .clock small {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 1px;
     color: var(--gold);
 }
@@ -168,7 +189,7 @@ main {
 }
 
 .activities p {
-    margin: 7px 0;
+    margin: 9px 0;
 }
 
 .activities b {
@@ -176,6 +197,7 @@ main {
 }
 
 /* 팜플렛 메뉴 */
+
 nav {
     display: flex;
     justify-content: center;
@@ -192,7 +214,7 @@ nav {
 .tab {
     border: 0;
     background: transparent;
-    padding: 11px 16px;
+    padding: 11px 20px;
     min-height: 44px;
     font-size: 13px;
     border-radius: 30px;
@@ -215,14 +237,20 @@ nav {
     padding: 12px 22px;
     min-height: 44px;
     font-size: 13px;
+    font-weight: 600;
+}
+
+.gold:hover {
+    filter: brightness(1.1);
 }
 
 /* 팜플렛 이미지 */
+
 .viewer {
     position: relative;
 }
 
-section {
+#gallery {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -234,22 +262,27 @@ section {
         0 0 0 1px #d9b77544;
 }
 
-section::-webkit-scrollbar {
+#gallery::-webkit-scrollbar {
     display: none;
 }
 
-section img {
-    display: block;
-    width: 100%;
+.slide {
+    position: relative;
     flex: 0 0 100%;
     min-width: 0;
-    height: auto;
-    object-fit: contain;
     scroll-snap-align: start;
     scroll-snap-stop: always;
 }
 
+.slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
 /* 좌우 화살표 */
+
 .arrow {
     display: none;
     position: absolute;
@@ -261,7 +294,7 @@ section img {
     color: var(--gold);
     width: 44px;
     height: 44px;
-    font-size: 27px;
+    font-size: 30px;
 }
 
 .arrow:disabled {
@@ -278,6 +311,7 @@ section img {
 }
 
 /* 페이지 표시 */
+
 .indicators {
     display: flex;
     justify-content: center;
@@ -313,7 +347,7 @@ section img {
 .hint,
 footer {
     text-align: center;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--gold);
     letter-spacing: 2px;
 }
@@ -321,19 +355,20 @@ footer {
 .hint {
     letter-spacing: 0;
     margin: 10px 0 22px;
-    color: #d9b775aa;
-    font-family: system-ui, sans-serif;
+    color: #d9b775cc;
+    font-family: var(--font);
 }
 
 footer {
-    padding: 0 0 85px;
+    padding: 0 12px 85px;
 }
 
 /* 말씀 뽑기 플로팅 아이콘 */
+
 .verse-fab {
     position: fixed;
     z-index: 5;
-    right: max(16px, env(safe-area-inset-right));
+    right: calc(16px + env(safe-area-inset-right));
     bottom: calc(18px + env(safe-area-inset-bottom));
     width: 54px;
     height: 54px;
@@ -361,18 +396,21 @@ footer {
 }
 
 /* 팝업 공통 */
+
 dialog {
-    width: min(90vw, 410px);
+    width: min(92vw, 410px);
+    max-height: 88dvh;
     border: 1px solid #b8975f;
     border-radius: 15px;
-    padding: 30px 24px;
+    padding: 30px 22px;
     text-align: center;
     background: radial-gradient(
         ellipse at top, #684b31, #302117
     );
     color: var(--cream);
+    font-family: var(--font);
     box-shadow: 0 20px 80px #0009;
-    overflow: hidden;
+    overflow: auto;
 }
 
 dialog::backdrop {
@@ -385,11 +423,13 @@ dialog[open] {
 }
 
 dialog h2 {
-    font-weight: normal;
+    font-weight: 600;
     font-size: 23px;
+    line-height: 1.6;
 }
 
 dialog p {
+    font-size: 13px;
     line-height: 1.9;
     white-space: pre-line;
     position: relative;
@@ -403,8 +443,8 @@ dialog .reference {
 
 .dismiss {
     position: absolute;
-    top: 8px;
-    right: 12px;
+    top: 6px;
+    right: 8px;
     border: 0;
     background: none;
     color: inherit;
@@ -419,6 +459,7 @@ dialog .reference {
 }
 
 /* 말씀 카드 */
+
 .card-art {
     font-size: 38px;
     color: #a47b43;
@@ -447,7 +488,7 @@ dialog .reference {
 
 #messageText {
     font-size: clamp(20px, 5vw, 27px);
-    line-height: 1.7;
+    line-height: 1.8;
     margin: 25px 0;
     word-break: keep-all;
 }
@@ -467,62 +508,268 @@ dialog .reference {
     padding: 10px;
 }
 
-/* 이스터에그 암호 해제 */
-#vault {
-    max-height: 90dvh;
-    overflow: auto;
+/* ========================================
+   비밀 수집가 게임 디자인
+======================================== */
+
+/* 보물 아이콘 공통 */
+
+.treasure svg,
+.collection-item svg,
+.quest-emblem svg,
+.found-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.lock-target {
-    letter-spacing: 10px;
-    color: #e4c48b;
-    font-size: 23px;
-    margin: 20px 0;
+/* 팜플렛에 숨겨진 보물 */
+
+.treasure {
+    position: absolute;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #89632c;
+    opacity: .85;
+    filter: drop-shadow(0 0 2px #fff4d3);
+    transition: transform .3s;
 }
 
-.lock-dials {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
+.treasure:hover {
+    transform: scale(1.2);
 }
 
-.lock-dials button {
-    width: 65px;
-    height: 72px;
-    border: 3px double #c9a46a;
-    border-radius: 9px;
-    background: linear-gradient(
-        #39281c, #745335, #39281c
+.treasure:active {
+    transform: scale(.85);
+}
+
+.treasure.collected {
+    opacity: .45;
+}
+
+/* 보물 위치 - 필요하면 수정 가능 */
+
+.treasure-key {
+    top: 7%;
+    right: 3%;
+    transform: rotate(-20deg);
+}
+
+.treasure-letter {
+    top: 72%;
+    left: 2%;
+    transform: rotate(12deg);
+}
+
+.treasure-heart {
+    bottom: 3%;
+    right: 4%;
+}
+
+/* 비밀 퀘스트 팝업 */
+
+.quest-emblem {
+    width: 85px;
+    height: 85px;
+    margin: 12px auto 20px;
+    padding: 20px;
+    color: var(--gold);
+    border: 3px double #a98650;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle, #d9b77526, transparent 75%
     );
-    color: #f3d6a0;
-    font-size: 31px;
-    box-shadow: inset 0 0 12px #0005;
+    box-shadow: 0 0 40px #d9b77515;
 }
 
-.lock-dials button:active {
-    transform: scale(.92);
+.quest-emblem svg {
+    transform: rotate(-35deg);
 }
 
-.lock-hint {
+.quest-description {
+    color: #ddc3a0;
+    margin-bottom: 24px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.collection-item {
+    border: 1px solid #a8885444;
+    border-radius: 8px;
+    background: #160e0966;
+    padding: 15px 4px 12px;
+    transition: all .4s;
+}
+
+.collection-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 12px;
+    color: #9e8664;
+}
+
+.collection-name {
+    color: #d6ba91;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.collection-status {
+    font-size: 10px;
+    color: #b29b7c;
+    margin-top: 6px;
+}
+
+.collection-item.found {
+    border-color: #d9b77c;
+    background: linear-gradient(
+        145deg, #8d693833, #d9b77511
+    );
+    box-shadow: 0 0 14px #d9b77522;
+}
+
+.collection-item.found .collection-icon,
+.collection-item.found .collection-status {
+    color: #f5dba6;
+}
+
+/* 진행률 */
+
+.progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     font-size: 12px;
-    color: #d9b77c;
+    color: var(--gold);
+    margin: 12px 0;
 }
 
-/* 비밀 초대장 */
+.progress-track {
+    height: 5px;
+    overflow: hidden;
+    background: #d9b77522;
+    border-radius: 10px;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+        90deg, #ab8043, #f5dcac
+    );
+    border-radius: 10px;
+    transition: width .6s ease;
+}
+
+.quest-clue {
+    margin: 20px 0 !important;
+    padding: 13px 8px;
+    border-top: 1px solid #d9b77533;
+    border-bottom: 1px solid #d9b77533;
+    color: #d6ba91;
+    font-size: 12px !important;
+}
+
+/* 게임 진행 상황 버튼 */
+
+.quest-fab {
+    position: fixed;
+    z-index: 5;
+    left: calc(16px + env(safe-area-inset-left));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 14px;
+    border: 1px solid #d9b77588;
+    border-radius: 30px;
+    background: #352419ee;
+    color: var(--gold);
+    box-shadow: 0 5px 22px #0005;
+}
+
+.quest-fab svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.quest-fab span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* 보물 발견 화면 */
+
+.found-art {
+    width: 100px;
+    height: 100px;
+    padding: 22px;
+    margin: 20px auto;
+    color: #f4d7a0;
+    border: 1px solid #d9b77577;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle, #d9b77533, transparent 75%
+    );
+    box-shadow: 0 0 45px #d9b77533;
+    animation: treasureReveal .8s ease both;
+}
+
+@keyframes treasureReveal {
+    from {
+        transform: scale(.5) rotate(-25deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.found-description {
+    color: #e4c9a5;
+    margin-bottom: 22px;
+}
+
+/* 최종 기념 카드 */
+
 .secret-ticket {
     position: relative;
     background: linear-gradient(
-        135deg, #f5e5c6, #d9bc88
+        145deg,
+        #faf0db,
+        #e6d0a6 65%,
+        #d8bb87
     );
     color: #55381f;
-    padding: 24px 12px;
-    border: 4px double #987342;
+    padding: 25px 14px;
+    border: 5px double #987342;
     animation: rise .65s both;
 }
 
 .ticket-top,
 .ticket-bottom {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 2px;
     color: #75552e;
 }
@@ -533,43 +780,52 @@ dialog .reference {
 }
 
 .secret-ticket h2 {
-    letter-spacing: 3px;
-    font-size: 24px;
+    letter-spacing: 2px;
+    font-size: 31px;
+    line-height: 1.2;
+    margin: 18px 0;
 }
 
-.ticket-stamp {
-    display: inline-grid;
-    place-items: center;
-    border: 3px double #884239;
-    color: #884239;
-    border-radius: 50%;
-    width: 78px;
-    height: 78px;
-    font-size: 12px;
-    letter-spacing: 1px;
-    transform: rotate(-12deg);
+.crown {
+    width: 130px;
+    height: 100px;
+    margin: 14px auto;
+    color: #9a743e;
+}
+
+.crown svg {
+    width: 100%;
+    height: 100%;
 }
 
 .secret-ticket p {
-    font-size: 14px;
-    word-break: keep-all;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.final-message {
+    font-size: 17px !important;
+    font-weight: 700;
+    line-height: 2 !important;
+    padding: 12px 0;
 }
 
 .ticket-bottom {
     border-top: 1px dashed #987342;
     padding: 15px 0;
-    letter-spacing: 0;
+    letter-spacing: 1px;
 }
 
 /* 황금빛 반짝이 효과 */
+
 .spark {
     position: absolute;
     pointer-events: none;
     color: #f1d49a;
-    animation: burst 1.2s ease-out both;
+    animation: burst 1.4s ease-out both;
     left: 50%;
     top: 45%;
-    z-index: 2;
+    z-index: 4;
 }
 
 @keyframes burst {
@@ -581,10 +837,12 @@ dialog .reference {
     to {
         transform:
             translate(var(--x), var(--y))
-            rotate(120deg);
+            rotate(160deg);
         opacity: 0;
     }
 }
+
+/* 등장 애니메이션 */
 
 @keyframes rise {
     from {
@@ -603,6 +861,7 @@ dialog .reference {
 }
 
 /* PC 및 태블릿 */
+
 @media (min-width: 700px) {
     main {
         width: min(
@@ -617,13 +876,23 @@ dialog .reference {
 }
 
 /* 작은 모바일 화면 */
+
 @media (max-width: 380px) {
     .tab {
-        padding: 10px 13px;
+        padding: 10px 16px;
+    }
+
+    dialog {
+        padding: 28px 16px;
+    }
+
+    .collection-name {
+        font-size: 10px;
     }
 }
 
 /* 애니메이션 최소화 설정 */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -642,7 +911,44 @@ dialog .reference {
 
 <body>
 
+<!-- 공통 SVG 아이콘 -->
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="0"
+    height="0"
+    style="position:absolute; overflow:hidden;"
+    aria-hidden="true"
+>
+    <defs>
+
+        <!-- 황금 열쇠 -->
+        <symbol id="icon-key" viewBox="0 0 32 32">
+            <circle cx="10" cy="10" r="6.5"/>
+            <circle cx="10" cy="10" r="2.7"/>
+            <path d="M14.7 14.7L28 28"/>
+            <path d="M24 24L28 20"/>
+            <path d="M20 20L23 17"/>
+        </symbol>
+
+        <!-- 비밀 편지 -->
+        <symbol id="icon-letter" viewBox="0 0 32 32">
+            <rect x="3" y="7" width="26" height="18" rx="2"/>
+            <path d="M3 9L16 19L29 9"/>
+            <path d="M3 24L12 16"/>
+            <path d="M29 24L20 16"/>
+        </symbol>
+
+        <!-- 사랑의 조각 -->
+        <symbol id="icon-heart" viewBox="0 0 32 32">
+            <path d="M16 27L5 16C-2 8 9 1 16 10C23 1 34 8 27 16Z"/>
+        </symbol>
+
+    </defs>
+</svg>
+
 <!-- 행사 제목 -->
+
 <header>
     <div class="eyebrow">SUNGIN SOLIDEO</div>
 
@@ -660,6 +966,7 @@ dialog .reference {
 <main>
 
     <!-- 행사 시작 안내 -->
+
     <div class="panel" id="waiting">
 
         <div class="kicker">BEFORE THE BANQUET</div>
@@ -702,42 +1009,96 @@ dialog .reference {
     </div>
 
     <!-- 팜플렛 메뉴 -->
+
     <nav aria-label="안내장 선택">
         <button class="tab" aria-current="page">환영사</button>
-
         <button class="tab">식순</button>
-
         <button class="tab">메뉴</button>
     </nav>
 
-    <!-- 팜플렛 이미지 -->
     <div class="viewer">
 
         <button class="arrow prev" aria-label="이전 페이지">
             ‹
         </button>
 
-        <section tabindex="0" aria-label="홈커밍데이 안내장">
-            <img
-                width="794"
-                height="1123"
-                alt="환영사"
-                src="welcome.jpg"
-            >
+        <section id="gallery" tabindex="0" aria-label="홈커밍데이 안내장">
 
-            <img
-                width="794"
-                height="1123"
-                alt="식순"
-                src="schedule.jpg"
-            >
+            <!-- 1페이지: 환영사 -->
 
-            <img
-                width="794"
-                height="1123"
-                alt="메뉴"
-                src="menu.jpg"
-            >
+            <div class="slide">
+
+                <img
+                    width="794"
+                    height="1123"
+                    alt="환영사"
+                    src="welcome.jpg"
+                >
+
+                <!-- 숨겨진 황금 열쇠 -->
+                <button
+                    class="treasure treasure-key"
+                    data-treasure="key"
+                    aria-label="황금 열쇠 발견하기"
+                    hidden
+                >
+                    <svg viewBox="0 0 32 32">
+                        <use href="#icon-key"/>
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- 2페이지: 식순 -->
+
+            <div class="slide">
+
+                <img
+                    width="794"
+                    height="1123"
+                    alt="식순"
+                    src="schedule.jpg"
+                >
+
+                <!-- 숨겨진 비밀 편지 -->
+                <button
+                    class="treasure treasure-letter"
+                    data-treasure="letter"
+                    aria-label="비밀 편지 발견하기"
+                    hidden
+                >
+                    <svg viewBox="0 0 32 32">
+                        <use href="#icon-letter"/>
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- 3페이지: 메뉴 -->
+
+            <div class="slide">
+
+                <img
+                    width="794"
+                    height="1123"
+                    alt="메뉴"
+                    src="menu.jpg"
+                >
+
+                <!-- 숨겨진 사랑의 조각 -->
+                <button
+                    class="treasure treasure-heart"
+                    data-treasure="heart"
+                    aria-label="사랑의 조각 발견하기"
+                    hidden
+                >
+                    <svg viewBox="0 0 32 32">
+                        <use href="#icon-heart"/>
+                    </svg>
+                </button>
+
+            </div>
+
         </section>
 
         <button class="arrow next" aria-label="다음 페이지">
@@ -761,10 +1122,26 @@ dialog .reference {
 </main>
 
 <footer>
-    SOLI DEO · HOMECOMING DAY
+    SOLIDEO · HOMECOMING DAY
 </footer>
 
+<!-- 비밀 퀘스트 진행 상황 버튼 -->
+
+<button
+    class="quest-fab"
+    id="questFab"
+    aria-label="비밀 수집 현황"
+    hidden
+>
+    <svg viewBox="0 0 32 32">
+        <use href="#icon-key"/>
+    </svg>
+
+    <span id="fabCount">0 / 3</span>
+</button>
+
 <!-- 우측 하단 말씀 뽑기 아이콘 -->
+
 <button
     class="verse-fab"
     id="openLetter"
@@ -772,35 +1149,40 @@ dialog .reference {
     title="말씀 뽑기"
 >
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+
         <path
             d="M5 7h8c2 0 3 1 3 3 0-2 1-3 3-3h8v18h-8c-2 0-3 1-3 2-1-1-2-2-4-2H5z"
             stroke="currentColor"
             stroke-width="1.4"
             stroke-linejoin="round"
         />
+
         <path
             d="M16 10v17M9 12h3m-3 4h3m8-4h3m-3 4h3"
             stroke="currentColor"
             stroke-width="1.2"
         />
+
         <path
             d="M27 1v8m-4-4h8"
             stroke="currentColor"
             stroke-width="1.2"
         />
+
     </svg>
 </button>
 
 <!-- 말씀 뽑기 팝업 -->
+
 <dialog id="message" aria-labelledby="messageTitle">
 
     <button class="dismiss" aria-label="닫기">×</button>
 
     <div class="card-art" aria-hidden="true">✧</div>
 
-    <div class="kicker" id="kind"></div>
+    <div class="kicker">A VERSE FOR YOU</div>
 
-    <h2 id="messageTitle"></h2>
+    <h2 id="messageTitle">오늘의 말씀</h2>
 
     <p id="messageText"></p>
 
@@ -811,63 +1193,245 @@ dialog .reference {
     </button>
 
     <form method="dialog">
-        <button class="gold close">
-            닫기
-        </button>
+        <button class="gold close">닫기</button>
     </form>
 
 </dialog>
 
-<!-- 이스터에그 -->
-<dialog id="vault" aria-labelledby="vaultTitle">
+<!-- 비밀 수집가 게임 안내 -->
+
+<dialog id="quest" aria-labelledby="questTitle">
 
     <button class="dismiss" aria-label="닫기">×</button>
 
-    <div class="kicker">THE SECRET SOCIETY · 2026</div>
+    <div class="quest-emblem">
+        <svg viewBox="0 0 32 32">
+            <use href="#icon-key"/>
+        </svg>
+    </div>
 
-    <h2 id="vaultTitle">비밀의 문을 발견했습니다</h2>
+    <div class="kicker">
+        THE SECRET QUEST
+    </div>
 
-    <p class="vault-guide">
-        문을 열려면 황금 문양을 맞춰주세요.
+    <h2 id="questTitle">연회의 비밀 수집가</h2>
+
+    <p class="quest-description">
+        오늘의 연회에는 세 가지 비밀이
+        숨겨져 있습니다.
+
+        흩어진 보물을 모두 찾아
+        연회의 마지막 이야기를 완성하세요.
     </p>
+
+    <div class="collection-grid">
+
+        <div class="collection-item" data-collection="key">
+
+            <div class="collection-icon">
+                <svg viewBox="0 0 32 32">
+                    <use href="#icon-key"/>
+                </svg>
+            </div>
+
+            <div class="collection-name">황금 열쇠</div>
+            <div class="collection-status">미발견</div>
+
+        </div>
+
+        <div class="collection-item" data-collection="letter">
+
+            <div class="collection-icon">
+                <svg viewBox="0 0 32 32">
+                    <use href="#icon-letter"/>
+                </svg>
+            </div>
+
+            <div class="collection-name">비밀 편지</div>
+            <div class="collection-status">미발견</div>
+
+        </div>
+
+        <div class="collection-item" data-collection="heart">
+
+            <div class="collection-icon">
+                <svg viewBox="0 0 32 32">
+                    <use href="#icon-heart"/>
+                </svg>
+            </div>
+
+            <div class="collection-name">사랑의 조각</div>
+            <div class="collection-status">미발견</div>
+
+        </div>
+
+    </div>
+
+    <div class="progress-head">
+        <span>COLLECTION PROGRESS</span>
+        <span id="questCount">0 / 3</span>
+    </div>
 
     <div
-        class="lock-target"
-        aria-label="맞춰야 할 문양: 별, 다이아몬드, 하트"
+        class="progress-track"
+        role="progressbar"
+        aria-label="보물 수집 진행률"
+        aria-valuemin="0"
+        aria-valuemax="3"
+        aria-valuenow="0"
     >
-        ★ ◆ ♥
+        <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <div class="lock-dials">
-        <button aria-label="첫 번째 문양">★</button>
-        <button aria-label="두 번째 문양">♥</button>
-        <button aria-label="세 번째 문양">✦</button>
-    </div>
-
-    <p class="lock-hint" role="status">
-        문양을 눌러 돌려보세요.
+    <p class="quest-clue" id="questClue">
+        HINT<br>
+        연회의 세 장의 안내장에
+        각각 하나의 비밀이 숨겨져 있습니다.
     </p>
 
-    <button class="gold unlock">
-        비밀의 문 열기
+    <button class="gold" id="startQuest">
+        비밀 탐색 시작
     </button>
 
-    <!-- 암호 해제 성공 시 표시 -->
-    <div class="secret-ticket" hidden>
+</dialog>
+
+<!-- 보물 발견 팝업 -->
+
+<dialog id="found" aria-labelledby="foundTitle">
+
+    <button class="dismiss" aria-label="닫기">×</button>
+
+    <div class="kicker">
+        ✦　TREASURE FOUND　✦
+    </div>
+
+    <div class="found-art" id="foundArt">
+        <svg viewBox="0 0 32 32">
+            <use id="foundIcon" href="#icon-key"/>
+        </svg>
+    </div>
+
+    <h2 id="foundTitle"></h2>
+
+    <p class="found-description" id="foundDescription"></p>
+
+    <div class="progress-head">
+        <span>COLLECTION</span>
+        <span id="foundCount">1 / 3</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="foundProgress"></div>
+    </div>
+
+    <p id="foundHint"></p>
+
+    <button class="gold" id="continueQuest">
+        탐색 계속하기
+    </button>
+
+</dialog>
+
+<!-- 모든 보물 수집 완료 -->
+
+<dialog id="completed" aria-labelledby="completedTitle">
+
+    <button class="dismiss" aria-label="닫기">×</button>
+
+    <div class="secret-ticket">
 
         <div class="ticket-top">
             ✦　SUNGIN SOLIDEO　✦
         </div>
 
-        <div class="ticket-number">No. 1129</div>
-
-        <h2>HIDDEN GUEST</h2>
-
-        <div class="ticket-stamp">
-            SECRET<br>FOUND
+        <div class="ticket-number">
+            2026.11.29 · No. 1129
         </div>
 
-        <p>숨겨진 메시지를 발견하셨군요!</p>
+        <!-- 월계관 및 왕관 장식 -->
+
+        <div class="crown">
+
+            <svg viewBox="0 0 140 110" fill="none">
+
+                <g stroke="currentColor" stroke-width="1.4">
+
+                    <path d="M70 100Q15 80 18 20"/>
+                    <path d="M70 100Q125 80 122 20"/>
+
+                    <g fill="#b79a60">
+
+                        <ellipse cx="18" cy="29" rx="4" ry="10"
+                            transform="rotate(-35 18 29)"/>
+
+                        <ellipse cx="21" cy="44" rx="4" ry="10"
+                            transform="rotate(-45 21 44)"/>
+
+                        <ellipse cx="28" cy="59" rx="4" ry="10"
+                            transform="rotate(-50 28 59)"/>
+
+                        <ellipse cx="39" cy="74" rx="4" ry="10"
+                            transform="rotate(-60 39 74)"/>
+
+                        <ellipse cx="53" cy="87" rx="4" ry="10"
+                            transform="rotate(-70 53 87)"/>
+
+                        <ellipse cx="122" cy="29" rx="4" ry="10"
+                            transform="rotate(35 122 29)"/>
+
+                        <ellipse cx="119" cy="44" rx="4" ry="10"
+                            transform="rotate(45 119 44)"/>
+
+                        <ellipse cx="112" cy="59" rx="4" ry="10"
+                            transform="rotate(50 112 59)"/>
+
+                        <ellipse cx="101" cy="74" rx="4" ry="10"
+                            transform="rotate(60 101 74)"/>
+
+                        <ellipse cx="87" cy="87" rx="4" ry="10"
+                            transform="rotate(70 87 87)"/>
+
+                    </g>
+
+                    <path
+                        d="M44 33L56 45L70 27L84 45L96 33L88 63H52Z"
+                        fill="#c5a162"
+                    />
+
+                    <path d="M52 69H88"/>
+
+                </g>
+
+                <text
+                    x="70"
+                    y="87"
+                    text-anchor="middle"
+                    font-size="11"
+                    fill="#93713d"
+                >
+                    3 / 3
+                </text>
+
+            </svg>
+
+        </div>
+
+        <div class="ticket-top">
+            ALL SECRETS UNLOCKED
+        </div>
+
+        <h2 id="completedTitle">
+            THE<br>SECRET GUEST
+        </h2>
+
+        <p>
+            연회의 모든 비밀을 발견하셨습니다.
+        </p>
+
+        <p class="final-message">
+            하지만 이 연회의 가장 귀한 보물은<br>
+            오늘 함께한 당신입니다.
+        </p>
 
         <p>
             오랜만이어도, 처음이어도 괜찮아요.<br>
@@ -875,7 +1439,7 @@ dialog .reference {
         </p>
 
         <div class="ticket-bottom">
-            당신은 오늘의 귀한 손님입니다.
+            우리의 만남이 오늘로 끝나지 않기를.
         </div>
 
         <form method="dialog">
@@ -894,13 +1458,15 @@ dialog .reference {
    1. 팜플렛 슬라이드
 ======================================== */
 
-const gallery = document.querySelector('section');
+const gallery = document.querySelector('#gallery');
 const tabs = [...document.querySelectorAll('.tab')];
 const dots = [...document.querySelectorAll('.dot')];
 const prev = document.querySelector('.prev');
 const next = document.querySelector('.next');
 
 let active = 0;
+
+const totalPages = tabs.length;
 
 const reduce = () =>
     matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -909,40 +1475,59 @@ function page() {
     return Math.max(
         0,
         Math.min(
-            2,
-            Math.round(gallery.scrollLeft / gallery.clientWidth)
+            totalPages - 1,
+            Math.round(
+                gallery.scrollLeft / gallery.clientWidth
+            )
         )
     );
 }
 
 function go(i, smooth = true) {
+
+    const index = Math.max(
+        0,
+        Math.min(totalPages - 1, i)
+    );
+
     gallery.scrollTo({
-        left: Math.max(0, Math.min(2, i)) * gallery.clientWidth,
-        behavior: smooth && !reduce() ? 'smooth' : 'instant'
+        left: index * gallery.clientWidth,
+        behavior: smooth && !reduce()
+            ? 'smooth'
+            : 'instant'
     });
 }
 
 function update() {
+
     active = page();
 
     tabs.forEach((tab, i) => {
+
         if (i === active) {
             tab.setAttribute('aria-current', 'page');
         } else {
             tab.removeAttribute('aria-current');
         }
+
     });
 
     dots.forEach((dot, i) => {
+
         dot.classList.toggle('active', i === active);
-        dot.setAttribute('aria-pressed', String(i === active));
+
+        dot.setAttribute(
+            'aria-pressed',
+            String(i === active)
+        );
+
     });
 
     prev.disabled = active === 0;
-    next.disabled = active === 2;
+    next.disabled = active === totalPages - 1;
 
     document.querySelector('.page-count').textContent =
-        `0${active + 1} / 03`;
+        `0${active + 1} / 0${totalPages}`;
 }
 
 tabs.forEach((tab, i) => {
@@ -961,17 +1546,20 @@ gallery.addEventListener('scroll', update, {
 });
 
 document.addEventListener('keydown', e => {
+
     if (document.querySelector('dialog[open]')) {
         return;
     }
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+
         e.preventDefault();
 
         go(
             page() + (e.key === 'ArrowRight' ? 1 : -1)
         );
     }
+
 });
 
 window.addEventListener('resize', () => {
@@ -993,44 +1581,69 @@ const end = new Date(
     '2026-11-29T15:00:00+09:00'
 ).getTime();
 
+let eventPhase = '';
+
 function tick() {
+
     const now = Date.now();
-    const left = Math.ceil((start - now) / 1000);
+
+    const left = Math.ceil(
+        (start - now) / 1000
+    );
 
     const waiting = document.querySelector('#waiting');
 
     // 행사 시작 이후
-    if (left <= 0) {
+
+    if (now >= start) {
+
+        const phase = now < end ? 'running' : 'ended';
+
+        if (eventPhase === phase) {
+            return;
+        }
+
+        eventPhase = phase;
 
         // 행사 진행 중
-        if (now < end) {
+
+        if (phase === 'running') {
+
             waiting.innerHTML = `
                 <div class="kicker">
                     WELCOME TO THE BANQUET
                 </div>
+
                 <h2>
                     솔리데오의 은밀한 연회에<br>
                     오신 것을 환영합니다
                 </h2>
+
                 <p>
                     함께하는 이 시간이 기쁨으로
                     가득하기를 바랍니다.
                 </p>
             `;
+
         }
 
         // 행사 종료 이후
+
         else {
+
             waiting.innerHTML = `
                 <div class="kicker">
                     THANK YOU FOR JOINING US
                 </div>
+
                 <h2>함께해 주셔서 감사합니다</h2>
+
                 <p>
                     오늘의 기쁨을 오래
                     간직하시기를 바랍니다.
                 </p>
             `;
+
         }
 
         return;
@@ -1046,6 +1659,7 @@ function tick() {
 
     document.querySelector('#ss').textContent =
         pad(left % 60);
+
 }
 
 tick();
@@ -1057,44 +1671,52 @@ setInterval(tick, 1000);
 ======================================== */
 
 const verses = [
+
     [
         '너희 모든 일을 사랑으로 행하라',
         '고린도전서 16:14'
     ],
+
     [
         '항상 기뻐하라',
         '데살로니가전서 5:16'
     ],
+
     [
         '우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라',
         '요한일서 4:19'
     ],
+
     [
         '사랑하는 자여 네 영혼이 잘됨 같이 네가 범사에 잘되고 강건하기를 내가 간구하노라',
         '요한삼서 1:2'
     ],
+
     [
         '여호와는 네게 복을 주시고 너를 지키시기를 원하며',
         '민수기 6:24'
     ],
+
     [
         '서로 돌아보아 사랑과 선행을 격려하며',
         '히브리서 10:24'
     ],
+
     [
         '그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일이 염려할 것이요 한 날의 괴로움은 그 날로 족하니라',
         '마태복음 6:34'
     ]
+
 ];
 
 let chosen = -1;
 
-const dialog = document.querySelector('#message');
-const vault = document.querySelector('#vault');
+const messageDialog = document.querySelector('#message');
 
 function draw() {
 
-    // 직전에 뽑은 말씀은 제외
+    // 직전에 뽑은 말씀 제외
+
     let n = Math.floor(
         Math.random() *
         (verses.length - (chosen >= 0 ? 1 : 0))
@@ -1106,22 +1728,17 @@ function draw() {
 
     chosen = n;
 
-    document.querySelector('#kind').textContent =
-        'A VERSE FOR YOU';
-
-    document.querySelector('#messageTitle').textContent =
-        '오늘의 말씀';
-
     document.querySelector('#messageText').textContent =
         '“' + verses[chosen][0] + '”';
 
     document.querySelector('#reference').textContent =
         verses[chosen][1];
+
 }
 
 document.querySelector('#openLetter').onclick = () => {
     draw();
-    dialog.showModal();
+    messageDialog.showModal();
 };
 
 document.querySelector('#redraw').onclick = draw;
@@ -1132,31 +1749,38 @@ document.querySelector('#redraw').onclick = draw;
 ======================================== */
 
 document.querySelectorAll('.dismiss').forEach(button => {
+
     button.onclick = () => {
         button.closest('dialog').close();
     };
+
 });
 
 
 /* ========================================
-   5. 황금빛 반짝이 애니메이션
+   5. 황금빛 반짝이 효과
 ======================================== */
 
-function sparkle(element) {
+function sparkle(element, amount = 35) {
 
     if (reduce()) {
         return;
     }
 
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < amount; i++) {
 
         const spark = document.createElement('span');
 
         spark.className = 'spark';
+
         spark.textContent = i % 2 ? '✦' : '·';
 
-        const angle = i * Math.PI / 15;
-        const radius = 70 + Math.random() * 170;
+        spark.style.fontSize =
+            (8 + Math.random() * 16) + 'px';
+
+        const angle = i * Math.PI * 2 / amount;
+
+        const radius = 70 + Math.random() * 180;
 
         spark.style.setProperty(
             '--x',
@@ -1170,14 +1794,253 @@ function sparkle(element) {
 
         element.append(spark);
 
-        setTimeout(() => spark.remove(), 1300);
+        setTimeout(() => spark.remove(), 1500);
+
     }
+
 }
 
 
 /* ========================================
-   6. 이스터에그 진입
-   상단 다이아몬드를 연속 3회 클릭
+   6. 비밀 수집가 게임 데이터
+======================================== */
+
+const treasureData = {
+
+    key: {
+        name: '황금 열쇠',
+        icon: '#icon-key',
+        description: '새로운 만남의 문을 여는 열쇠'
+    },
+
+    letter: {
+        name: '비밀 편지',
+        icon: '#icon-letter',
+        description: '오래도록 전하고 싶었던 따뜻한 마음'
+    },
+
+    heart: {
+        name: '사랑의 조각',
+        icon: '#icon-heart',
+        description: '서로를 향한 사랑으로 완성되는 우리의 연회'
+    }
+
+};
+
+const treasureIds = Object.keys(treasureData);
+
+const questDialog = document.querySelector('#quest');
+const foundDialog = document.querySelector('#found');
+const completedDialog = document.querySelector('#completed');
+
+const questFab = document.querySelector('#questFab');
+
+const treasureButtons = [
+    ...document.querySelectorAll('.treasure')
+];
+
+// 게임 저장 이름
+
+const storageKey = 'solideo-homecoming-2026-quest';
+
+let questStarted = false;
+
+let collected = new Set();
+
+
+/* ========================================
+   7. 게임 진행 상황 저장 및 복원
+======================================== */
+
+function saveQuest() {
+
+    try {
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify({
+                started: questStarted,
+                collected: [...collected]
+            })
+        );
+
+    } catch (error) {
+
+        // 저장이 차단된 브라우저에서도 게임 진행 가능
+        console.warn('게임 진행 상황을 저장할 수 없습니다.');
+
+    }
+
+}
+
+function loadQuest() {
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(storageKey) || 'null'
+        );
+
+        if (saved) {
+
+            questStarted = Boolean(saved.started);
+
+            const items = Array.isArray(saved.collected)
+                ? saved.collected
+                : [];
+
+            collected = new Set(
+                items.filter(id => treasureIds.includes(id))
+            );
+
+        }
+
+    } catch (error) {
+
+        questStarted = false;
+        collected = new Set();
+
+    }
+
+}
+
+
+/* ========================================
+   8. 수집 현황 표시
+======================================== */
+
+function updateQuest() {
+
+    const count = collected.size;
+
+    const percent = count / treasureIds.length * 100;
+
+    document.querySelector('#questCount').textContent =
+        `${count} / 3`;
+
+    document.querySelector('#fabCount').textContent =
+        `${count} / 3`;
+
+    document.querySelector('#progressFill').style.width =
+        percent + '%';
+
+    questDialog.querySelector('.progress-track').setAttribute(
+        'aria-valuenow',
+        String(count)
+    );
+
+    document.querySelectorAll('.collection-item').forEach(item => {
+
+        const id = item.dataset.collection;
+
+        const isFound = collected.has(id);
+
+        item.classList.toggle('found', isFound);
+
+        item.querySelector('.collection-status').textContent =
+            isFound ? '발견 완료' : '미발견';
+
+    });
+
+    // 게임 시작 후 보물 아이콘 표시
+
+    treasureButtons.forEach(button => {
+
+        const id = button.dataset.treasure;
+
+        button.hidden = !questStarted;
+
+        button.classList.toggle(
+            'collected',
+            collected.has(id)
+        );
+
+        if (collected.has(id)) {
+
+            button.setAttribute(
+                'aria-label',
+                treasureData[id].name + ' 수집 완료'
+            );
+
+        }
+
+    });
+
+    // 게임 시작 후 좌측 하단 진행 상황 버튼 표시
+
+    questFab.hidden = !questStarted;
+
+    // 진행 상황에 따른 안내 문구
+
+    const startButton = document.querySelector('#startQuest');
+
+    const clue = document.querySelector('#questClue');
+
+    if (count === 3) {
+
+        startButton.textContent = '비밀 기념 카드 열기';
+
+        clue.innerHTML = `
+            ✦ ALL SECRETS FOUND ✦<br>
+            연회의 모든 비밀을 발견했습니다.
+        `;
+
+    } else if (questStarted) {
+
+        startButton.textContent = '탐색 계속하기';
+
+        clue.innerHTML = `
+            HINT<br>
+            ${getNextHint()}
+        `;
+
+    } else {
+
+        startButton.textContent = '비밀 탐색 시작';
+
+        clue.innerHTML = `
+            HINT<br>
+            연회의 세 장의 안내장에<br>
+            각각 하나의 비밀이 숨겨져 있습니다.
+        `;
+
+    }
+
+}
+
+
+/* ========================================
+   9. 보물찾기 힌트
+======================================== */
+
+function getNextHint() {
+
+    if (!collected.has('key')) {
+
+        return '환영의 마음이 담긴 첫 번째 이야기에서<br>새로운 만남을 여는 열쇠를 찾아보세요.';
+
+    }
+
+    if (!collected.has('letter')) {
+
+        return '오늘 우리가 함께할 순간들 사이에<br>누군가의 편지가 숨어 있습니다.';
+
+    }
+
+    if (!collected.has('heart')) {
+
+        return '함께 나눌 맛있는 즐거움 속에서<br>마지막 사랑의 조각을 찾아보세요.';
+
+    }
+
+    return '모든 보물을 발견했습니다!';
+
+}
+
+
+/* ========================================
+   10. 이스터에그 진입
+   상단 다이아몬드 연속 3회 클릭
 ======================================== */
 
 let taps = 0;
@@ -1193,73 +2056,201 @@ document.querySelector('.secret').onclick = () => {
 
     last = now;
 
-    if (++taps === 3) {
+    taps++;
+
+    if (taps === 3) {
+
         taps = 0;
-        vault.showModal();
+
+        updateQuest();
+
+        questDialog.showModal();
+
+        sparkle(questDialog, 20);
+
     }
+
 };
 
 
 /* ========================================
-   7. 비밀 암호 해제 게임
+   11. 보물찾기 시작
 ======================================== */
 
-const symbols = ['★', '◆', '♥'];
-const target = [0, 1, 2];
-const values = [1, 2, 0];
+document.querySelector('#startQuest').onclick = () => {
 
-const dials = [
-    ...document.querySelectorAll('.lock-dials button')
-];
+    questDialog.close();
 
-dials.forEach((button, i) => {
+    if (collected.size === 3) {
 
-    button.onclick = () => {
-
-        values[i] = (values[i] + 1) % 3;
-
-        button.textContent = symbols[values[i]];
-
-        button.setAttribute(
-            'aria-label',
-            `${i + 1}번째 문양: ${
-                ['별', '다이아몬드', '하트'][values[i]]
-            }`
-        );
-
-        document.querySelector('.lock-hint').textContent =
-            '문양을 눌러 돌려보세요.';
-    };
-});
-
-document.querySelector('.unlock').onclick = () => {
-
-    const success = values.every(
-        (value, i) => value === target[i]
-    );
-
-    // 암호 불일치
-    if (!success) {
-        document.querySelector('.lock-hint').textContent =
-            '아직 문이 잠겨 있어요. 위의 문양과 맞춰보세요!';
+        showCompleted();
 
         return;
     }
 
-    // 암호 해제 성공
-    vault.querySelectorAll(
-        ':scope > :not(.dismiss):not(.secret-ticket)'
-    ).forEach(element => {
-        element.hidden = true;
+    questStarted = true;
+
+    saveQuest();
+
+    updateQuest();
+
+    // 아직 발견하지 않은 보물이 있는 페이지로 이동
+
+    const nextId = treasureIds.find(
+        id => !collected.has(id)
+    );
+
+    go(treasureIds.indexOf(nextId));
+
+    gallery.scrollIntoView({
+        behavior: reduce() ? 'instant' : 'smooth',
+        block: 'center'
     });
 
-    vault.querySelector('.secret-ticket').hidden = false;
-
-    vault.setAttribute('aria-label', '숨겨진 초대장');
-    vault.removeAttribute('aria-labelledby');
-
-    sparkle(vault);
 };
+
+
+/* ========================================
+   12. 보물 발견
+======================================== */
+
+treasureButtons.forEach(button => {
+
+    button.onclick = () => {
+
+        if (!questStarted) {
+            return;
+        }
+
+        const id = button.dataset.treasure;
+
+        // 이미 수집한 보물 클릭 시 현황 표시
+
+        if (collected.has(id)) {
+
+            updateQuest();
+
+            questDialog.showModal();
+
+            return;
+        }
+
+        // 새로운 보물 수집
+
+        collected.add(id);
+
+        saveQuest();
+
+        updateQuest();
+
+        const treasure = treasureData[id];
+
+        document.querySelector('#foundIcon').setAttribute(
+            'href',
+            treasure.icon
+        );
+
+        document.querySelector('#foundTitle').textContent =
+            treasure.name + ' 발견!';
+
+        document.querySelector('#foundDescription').textContent =
+            treasure.description;
+
+        document.querySelector('#foundCount').textContent =
+            `${collected.size} / 3`;
+
+        document.querySelector('#foundProgress').style.width =
+            (collected.size / 3 * 100) + '%';
+
+        const continueButton = document.querySelector('#continueQuest');
+
+        const hint = document.querySelector('#foundHint');
+
+        if (collected.size === 3) {
+
+            continueButton.textContent =
+                '연회의 마지막 이야기 열기';
+
+            hint.textContent =
+                '세 가지 비밀이 모두 모였습니다.';
+
+        } else {
+
+            continueButton.textContent =
+                '탐색 계속하기';
+
+            hint.textContent =
+                `아직 ${3 - collected.size}개의 비밀이 남아 있습니다.`;
+
+        }
+
+        foundDialog.showModal();
+
+        sparkle(foundDialog, 30);
+
+    };
+
+});
+
+
+/* ========================================
+   13. 보물 발견 후 계속하기
+======================================== */
+
+document.querySelector('#continueQuest').onclick = () => {
+
+    foundDialog.close();
+
+    if (collected.size === 3) {
+
+        showCompleted();
+
+        return;
+
+    }
+
+    // 다음 보물을 찾을 수 있도록 힌트 표시
+
+    updateQuest();
+
+    questDialog.showModal();
+
+};
+
+
+/* ========================================
+   14. 모든 보물 발견 - 특별 엔딩
+======================================== */
+
+function showCompleted() {
+
+    completedDialog.showModal();
+
+    sparkle(completedDialog, 65);
+
+}
+
+
+/* ========================================
+   15. 좌측 하단 수집 현황 버튼
+======================================== */
+
+questFab.onclick = () => {
+
+    updateQuest();
+
+    questDialog.showModal();
+
+};
+
+
+/* ========================================
+   16. 페이지 접속 시 게임 상태 복원
+======================================== */
+
+loadQuest();
+
+updateQuest();
 
 </script>
 
